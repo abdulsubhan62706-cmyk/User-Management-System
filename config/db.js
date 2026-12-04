@@ -1,15 +1,20 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
-const connectDB = async () => {
+mongoose.set('bufferCommands', false);
+mongoose.set('autoCreate', false);
+mongoose.set('autoIndex', false);
+
+async function connectDB(uri) {
     try {
-        const conn = await mongoose.connect(process.env.MONGO_URI);
-
-        console.log(`MongoDB Connected: ${conn.connection.host}`);
+        await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
+        const User = require('../models/User');
+        const { Session, AccountToken, AuditEvent } = require('../models/Account');
+        await Promise.all([User, Session, AccountToken, AuditEvent].map(model => model.createIndexes()));
+        return mongoose.connection;
     } catch (error) {
-        console.error("Database Connection Failed:", error.message);
-
-        process.exit(1);
+        await mongoose.disconnect();
+        throw error;
     }
-};
+}
 
 module.exports = connectDB;
