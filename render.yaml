@@ -17,8 +17,6 @@ services:
         value: "1"
       - key: MONGO_URI
         sync: false
-      - key: APP_ORIGIN
-        sync: false
       - key: BREVO_API_KEY
         sync: false
       - key: MAIL_FROM

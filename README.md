@@ -90,7 +90,7 @@ Administrators need a verified email. Managers cannot change their own role or a
 
 ## Deployment and recruiter demo
 
-The [Render Blueprint](render.yaml) defines one HTTPS web service for the API and React build. Connect the repository in Render after approving publication. Set `APP_ORIGIN` to the assigned HTTPS origin, provide scoped Atlas and Brevo secrets, and add the service's [outbound IP ranges](https://render.com/docs/outbound-ip-addresses) to the Atlas access list. Render Free can cold start and is intended for portfolio previews. [Render Free limits](https://render.com/docs/free)
+The [Render Blueprint](render.yaml) defines one HTTPS web service for the API and React build. Connect the repository in Render after approving publication. Render supplies the HTTPS origin automatically. Set `APP_ORIGIN` only if you use a custom origin. Provide scoped Atlas and Brevo secrets, and add the service's [outbound IP ranges](https://render.com/docs/outbound-ip-addresses) to the Atlas access list. Render Free can cold start and is intended for portfolio previews. [Render Free limits](https://render.com/docs/free)
 
 For a recruiter demo, configure a separate service or deployment with an Atlas database and database user reserved for synthetic data. Use a database name ending in `_demo`, set `DEMO_MODE=true` and `DEMO_EMAIL` to a synthetic email address, and run `npm.cmd run provision` locally using those same demo database settings with `PROVISION_NAME` set. Visitors can choose **Explore read-only demo**. No shared password is required. The demo API disallows registration, account changes, exports, and report downloads.
 
